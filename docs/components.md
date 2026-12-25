@@ -172,8 +172,7 @@ NPM dependencies are supported too! You can use it to demo your component librar
       borderRadius: '20px',
       color: 'black',
       padding: '10px',
-    }}
- onClick={() => alert('Hi there')}>
+    }}>
  	Click me
 	</button>
 </CustomComponent>
@@ -186,12 +185,13 @@ NPM dependencies are supported too! You can use it to demo your component librar
       borderRadius: '10px',
       color: 'black',
       padding: '10px',
-    }}
-    onClick={() => alert('Hi there')}>
+    }}>
     Click me
   </button>
 </CustomComponent>
 ```
+
+Attribute values have to be plain data: strings, numbers, booleans, arrays and objects. For security, JavaScript such as event handlers, variables, imports and exports is ignored.
 
 `CustomComponent` is just a wrapper div with classname `not-prose`. It's used to prevent the styles from tailwind typography plugin.
 
@@ -293,12 +293,6 @@ Hyperdocs exposes all the icons from the Feather icons library.
 ```jsx
 <Icons.CheckCircle className='inline-block' />
 ```
-
-## Head
-
-`<Head>` is just the `next/head` component. You can use it to add meta tags, scripts, styles, etc. specific to a page.
-
-If you want to add anything to `head` in all the pages, add it from the _Snippets Injection_ tab in Hyperdocs dashboard.
 
 ## Highlight
 

@@ -38,33 +38,33 @@ const Nav = () => {
             </MenuRoot>
           </div>
           <ul className='hidden space-x-10 py-7 md:block'>
-            <Link href='/hyperdocs/docs'>
-              <a className='opacity-60 transition-all hover:opacity-100'>
-                Docs
-              </a>
+            <Link
+              href='/hyperdocs/docs'
+              className='opacity-60 transition-all hover:opacity-100'>
+              Docs
             </Link>
-            <Link href='/showcase'>
-              <a className='opacity-60 transition-all hover:opacity-100'>
-                Showcase
-              </a>
+            <Link
+              href='/showcase'
+              className='opacity-60 transition-all hover:opacity-100'>
+              Showcase
             </Link>
-            <Link href='/hyperdocs/blog'>
-              <a className='opacity-60 transition-all hover:opacity-100'>
-                Blog
-              </a>
+            <Link
+              href='/hyperdocs/blog'
+              className='opacity-60 transition-all hover:opacity-100'>
+              Blog
             </Link>
-            <Link href='/login'>
-              <a className='opacity-60 transition-all hover:opacity-100'>
-                Login
-              </a>
+            <Link
+              href='/login'
+              className='opacity-60 transition-all hover:opacity-100'>
+              Login
             </Link>
             {status === 'unauthenticated' || status === 'loading' ? (
-              <Link href='/signup'>
-                <a className='text-invert rounded px-4 py-2'>Sign Up</a>
+              <Link href='/signup' className='text-invert rounded px-4 py-2'>
+                Sign Up
               </Link>
             ) : (
-              <Link href='/dashboard'>
-                <a className='text-invert rounded px-4 py-2'>Dashboard</a>
+              <Link href='/dashboard' className='text-invert rounded px-4 py-2'>
+                Dashboard
               </Link>
             )}
           </ul>

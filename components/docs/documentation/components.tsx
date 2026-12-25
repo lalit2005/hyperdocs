@@ -3,14 +3,17 @@ import * as FeatherIcons from 'react-feather';
 import { Accordion } from './Accordion';
 import Callout from './Callout';
 import Tooltip from './Tooltip';
-import { Sandpack } from '@codesandbox/sandpack-react';
-import '@codesandbox/sandpack-react/dist/index.css';
+import dynamic from 'next/dynamic';
 import { RoughNotation } from 'react-rough-notation';
 import Grid from './Grid';
-import Head from 'next/head';
 import DocsLink from './Link';
 import Loom from './Loom';
 import Badge from './Badge';
+
+const Sandpack = dynamic(
+  () => import('@codesandbox/sandpack-react').then((mod) => mod.Sandpack),
+  { ssr: false },
+);
 
 const DocsMDXcomponents = {
   pre: (props: any) => {
@@ -21,8 +24,7 @@ const DocsMDXcomponents = {
       <pre ref={ref} {...props} className='relative'>
         <button
           className='absolute right-3 top-2 inline-block'
-          onClick={() => copyToClipboard(ref.current?.textContent)}
-        >
+          onClick={() => copyToClipboard(ref.current?.textContent)}>
           <FeatherIcons.Clipboard className='h-6 w-6 text-gray-400 transition-all hover:scale-105 hover:text-gray-50' />
         </button>
         {props?.children}
@@ -37,7 +39,8 @@ const DocsMDXcomponents = {
   Sandpack: Sandpack,
   RoughNotation: RoughNotation,
   Grid: Grid,
-  Head: Head,
+  // Site owners could use <Head> to redirect visitors, so it is ignored.
+  Head: () => null,
   Loom: Loom,
   Badge: Badge,
   CustomComponent: (props: any) => (

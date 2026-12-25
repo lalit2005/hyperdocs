@@ -24,12 +24,12 @@ const SuccessPage = () => {
         startVelocity?: number;
         decay?: number;
         scalar?: number;
-      }
+      },
     ) {
       confetti(
         Object.assign({}, defaults, opts, {
           particleCount: Math.floor(count * particleRatio),
-        })
+        }),
       );
     }
 
@@ -74,8 +74,7 @@ const SuccessPage = () => {
             <div>
               <CustomLink
                 href={`/dashboard/${router.query.siteId}`}
-                className='inline-block w-full'
-              >
+                className='inline-block w-full'>
                 View dashboard
               </CustomLink>
             </div>
@@ -83,8 +82,7 @@ const SuccessPage = () => {
               <CustomLink
                 href={`/hyperdocs/docs`}
                 noInvert
-                className='inline-block w-full'
-              >
+                className='inline-block w-full'>
                 View Docs
               </CustomLink>
             </div>
@@ -92,8 +90,7 @@ const SuccessPage = () => {
               <CustomLink
                 href={`/hyperdocs/docs`}
                 noInvert
-                className='inline-block w-full'
-              >
+                className='inline-block w-full'>
                 View CLI documentation
               </CustomLink>
             </div>

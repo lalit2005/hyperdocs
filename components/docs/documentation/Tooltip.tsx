@@ -1,4 +1,4 @@
-import { Tooltip as TooltipComponent } from 'react-tiny-tooltip';
+import { Tooltip as TooltipComponent } from '@/components/ui/Tooltip';
 
 const Tooltip = (props: any) => {
   return (

@@ -48,8 +48,7 @@ const Home: NextPage = () => {
               animationDuration={2000}
               color='rgb(129 140 248)'
               animate
-              show
-            >
+              show>
               <span>auto-updating</span>
             </RoughNotation>{' '}
             <br /> documentation website up in less than 30 seconds
@@ -59,10 +58,10 @@ const Home: NextPage = () => {
         <div className='mt-24 grid items-start justify-center gap-8'>
           <div className='group relative'>
             <div className='animate-tilt absolute -inset-0.5 rounded-lg bg-gradient-to-r from-pink-600 to-purple-600 opacity-75 blur-2xl filter transition duration-1000 group-hover:opacity-100 group-hover:duration-200'></div>
-            <Link href='/signup'>
-              <a className='font-cal block transform rounded bg-blue-500 px-8 py-4 text-2xl font-bold text-white transition-all duration-150 hover:scale-105'>
-                Get Started <span className='ml-2'>→</span>
-              </a>
+            <Link
+              href='/signup'
+              className='font-cal block transform rounded bg-blue-500 px-8 py-4 text-2xl font-bold text-white transition-all duration-150 hover:scale-105'>
+              Get Started <span className='ml-2'>→</span>
             </Link>
           </div>
         </div>
@@ -91,8 +90,7 @@ const Home: NextPage = () => {
             {features.map(({ title, description, Icon }) => (
               <div
                 key={title}
-                className='rounded border p-7 shadow-lg dark:border-gray-800'
-              >
+                className='rounded border p-7 shadow-lg dark:border-gray-800'>
                 <Icon size={25} opacity={0.7} />
                 <div className='mt-4'>
                   <h3 className='text-xl font-bold'>{title}</h3>
@@ -112,9 +110,8 @@ const Home: NextPage = () => {
                 <span
                   className={clsx(
                     gradient,
-                    'from-cyan-500 to-gray-100 dark:from-[#61f4de] dark:to-gray-900'
-                  )}
-                >
+                    'from-cyan-500 to-gray-100 dark:from-[#61f4de] dark:to-gray-900',
+                  )}>
                   fun and intuitive
                 </span>
               </span>
@@ -129,8 +126,7 @@ const Home: NextPage = () => {
                 animationDuration={2000}
                 color='rgb(129 140 248)'
                 animate
-                show
-              >
+                show>
                 <span>Just push to GitHub and it&apos;s done.</span>
               </RoughNotation>
             </p>
@@ -177,8 +173,10 @@ const Home: NextPage = () => {
           <h3 className=' text-5xl font-extrabold sm:text-7xl'>
             No more{' '}
             <span
-              className={clsx(gradient, 'from-[#6274e7] to-[#8752a3]')}
-            >{`{ config }`}</span>
+              className={clsx(
+                gradient,
+                'from-[#6274e7] to-[#8752a3]',
+              )}>{`{ config }`}</span>
           </h3>
           <p className='my-3 max-w-3xl text-lg opacity-70'>
             Every documentation generator needs a separate <code>`.json`</code>{' '}
@@ -232,17 +230,15 @@ const Home: NextPage = () => {
           <h3
             className={clsx(
               gradient,
-              'from-[#f44369] to-[#3e3b92] text-center text-5xl font-extrabold sm:text-7xl'
-            )}
-          >
+              'from-[#f44369] to-[#3e3b92] text-center text-5xl font-extrabold sm:text-7xl',
+            )}>
             Supercharge your docs now
           </h3>
 
           <div className='text-invert mx-auto flex max-w-xs flex-wrap justify-around'>
             <CustomLink
               href='/new'
-              className='mt-10 !p-4 text-center text-2xl font-semibold shadow-2xl transition-all hover:scale-105'
-            >
+              className='mt-10 !p-4 text-center text-2xl font-semibold shadow-2xl transition-all hover:scale-105'>
               Get started now →
             </CustomLink>
           </div>
@@ -253,8 +249,7 @@ const Home: NextPage = () => {
           <a
             className='text-blue-500 hover:text-blue-700'
             rel='noopener noreferrer'
-            href='https://lalit2005.hashnode.dev/hyperdocs'
-          >
+            href='https://lalit2005.hashnode.dev/hyperdocs'>
             Made by lalit
           </a>
         </div>

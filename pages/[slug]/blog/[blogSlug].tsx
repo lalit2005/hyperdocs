@@ -2,53 +2,33 @@ import CommonComponents from '@/components/docs/CommonComponents';
 import DocsMDXcomponents from '@/components/docs/documentation/components';
 import MDXRenderer from '@/components/docs/MDXRenderer';
 import DocsNav from '@/components/docs/navbar';
-import bundleMdxContent from '@/lib/mdx-bundler';
+import { Mdx } from '@/components/docs/Mdx';
+import { compileMdx, MdxDocument } from '@/lib/mdx';
+import { PublicSite, toPublicSite } from '@/lib/public-site';
 import prisma from '@/utils/prisma';
-import { NavbarLink } from '@prisma/client';
-import { formatRelative, formatDistanceToNow } from 'date-fns';
-import { getMDXComponent } from 'mdx-bundler/client';
+import { formatDistanceToNow } from 'date-fns';
+import { NextSeo } from 'next-seo';
 import { GetStaticPaths, GetStaticProps, NextPage } from 'next';
-import { useMemo } from 'react';
 
 const BlogPage: NextPage<{
-  mdxCode: string;
+  content: MdxDocument;
+  site: PublicSite;
   updatedAt: number;
-  ogImageUrl: string;
+  ogImageUrl: string | null;
   title: string;
   description: string;
-  navbarLinks: NavbarLink[];
-  navbarCta: string;
   author: string;
-  logo: string;
-  slug: string;
-  announcementText?: string;
-  announcementUrl?: string;
-}> = ({
-  mdxCode,
-  description,
-  logo,
-  navbarCta,
-  navbarLinks,
-  ogImageUrl,
-  title,
-  author,
-  updatedAt,
-  announcementText,
-  announcementUrl,
-  slug,
-}) => {
-  const Component = useMemo(() => getMDXComponent(mdxCode), [mdxCode]);
+}> = ({ content, site, updatedAt, ogImageUrl, title, description, author }) => {
+  const handle = author.replace(/^@/, '');
   return (
     <div>
-      <CommonComponents
-        announcementText={announcementText}
-        announcementUrl={announcementUrl}
-      />
+      <NextSeo title={title} description={description} />
+      <CommonComponents announcement={site.announcement} />
       <DocsNav
-        slug={slug}
-        links={navbarLinks}
-        navbarCta={navbarCta}
-        logo={logo}
+        slug={site.slug}
+        links={site.navLinks}
+        navbarCta={site.navbarCta}
+        logo={site.name}
       />
       <main className='mx-auto mt-10 max-w-4xl p-5'>
         <h2 className='text-5xl font-extrabold'>{title}</h2>
@@ -61,17 +41,17 @@ const BlogPage: NextPage<{
           <a
             target='_blank'
             rel='noopener noreferrer'
-            href={`https://twitter.com/${author}`}>
+            href={`https://twitter.com/${handle}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={`https://unavatar.io/twitter/${author}`}
+              src={`https://unavatar.io/twitter/${handle}`}
               width={25}
               height={25}
               className='ml-1 mr-1 inline-block rounded-full'
               alt=''
             />
             <span className='text-blue-600 dark:text-blue-400'>
-              {author.startsWith('@') ? author : `@${author}`}
+              {`@${handle}`}
             </span>
           </a>{' '}
           &bull; Last updated:{' '}
@@ -92,8 +72,7 @@ const BlogPage: NextPage<{
         )}
         <div className='mt-14'>
           <MDXRenderer>
-            {/* @ts-ignore */}
-            <Component components={DocsMDXcomponents} />
+            <Mdx nodes={content.nodes} components={DocsMDXcomponents} />
           </MDXRenderer>
         </div>
       </main>
@@ -106,44 +85,29 @@ export default BlogPage;
 export const getStaticProps: GetStaticProps = async ({ params }) => {
   const blog = await prisma.blog.findFirst({
     where: {
-      slug: params?.blogSlug as string,
-      site: {
-        siteSlug: params?.slug as string,
-      },
+      slug: String(params?.blogSlug),
+      published: true,
+      site: { siteSlug: String(params?.slug) },
     },
-    include: {
-      site: {
-        include: {
-          navbarLinks: true,
-        },
-      },
-    },
+    include: { site: { include: { navbarLinks: true } } },
   });
-
-  const mdxCode = (await bundleMdxContent(blog?.content || '')).code;
+  if (!blog) return { notFound: true, revalidate: 60 };
 
   return {
     props: {
-      mdxCode,
-      updatedAt: Number(blog?.updatedAt),
-      ogImageUrl: blog?.ogImageUrl,
-      title: blog?.title,
-      description: blog?.description,
-      navbarLinks: blog?.site?.navbarLinks,
-      navbarCta: blog?.site?.navbarCta,
-      logo: blog?.site?.siteName,
-      author: blog?.postedBy,
-      slug: blog?.site?.siteSlug,
-      announcementText: blog?.site?.announcement?.split('|||')[0] || null,
-      announcementUrl: blog?.site?.announcement?.split('|||')[1] || null,
+      content: await compileMdx(blog.content || ''),
+      site: toPublicSite(blog.site),
+      updatedAt: blog.updatedAt.getTime(),
+      ogImageUrl: blog.ogImageUrl,
+      title: blog.title,
+      description: blog.description,
+      author: blog.postedBy,
     },
     revalidate: 15 * 60,
   };
 };
 
-export const getStaticPaths: GetStaticPaths = async () => {
-  return {
-    paths: [],
-    fallback: 'blocking',
-  };
-};
+export const getStaticPaths: GetStaticPaths = () => ({
+  paths: [],
+  fallback: 'blocking',
+});

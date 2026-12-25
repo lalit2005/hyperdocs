@@ -36,7 +36,7 @@ const FeedbackCard: React.FC<{
             <TextSmall>
               {formatRelative(
                 new Date(feedback.createdAt),
-                new Date()
+                new Date(),
                 // make first letter caps
               ).replace(/^./, (str) => str.toUpperCase())}
             </TextSmall>
@@ -47,9 +47,8 @@ const FeedbackCard: React.FC<{
         title='Feedback'
         description={`Submitted on ${formatRelative(
           new Date(feedback.createdAt),
-          new Date()
-        )}`}
-      >
+          new Date(),
+        )}`}>
         <div className='mt-8 space-y-6'>
           <div>
             <p className='text-lg font-semibold'>Feedback</p>
@@ -75,7 +74,7 @@ const FeedbackCard: React.FC<{
                   mutate({
                     ...data,
                     feedbacks: data.feedbacks.filter(
-                      (f) => f.id !== feedback.id
+                      (f) => f.id !== feedback.id,
                     ),
                   });
                 });
@@ -86,8 +85,7 @@ const FeedbackCard: React.FC<{
               });
             }}
             className='!border-red-500 !text-red-500'
-            noInvert
-          >
+            noInvert>
             Delete this feedback
           </Button>
         </div>

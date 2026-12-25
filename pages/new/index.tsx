@@ -4,10 +4,9 @@ import { Input, Textarea } from '@/components/ui/Input';
 import { Heading1, TextSmall } from '@/components/ui/Typography';
 import ProtectedRoute from '@/lib/ProtectedRoute';
 import { useForm } from 'react-hook-form';
-import { NewSite } from 'types/types';
+import type { NewSite as NewSiteInput } from 'types/types';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { newSiteSchema } from '@/lib/schemas/newSiteSchema';
-import { DevTool } from '@hookform/devtools';
 import axios from 'axios';
 import toast from 'react-hot-toast';
 import { useRouter } from 'next/router';
@@ -19,16 +18,15 @@ const NewSite = () => {
     register,
     formState: { errors },
     handleSubmit,
-    control,
     setValue,
     getValues,
-  } = useForm<NewSite>({
+  } = useForm<NewSiteInput>({
     resolver: zodResolver(newSiteSchema),
   });
 
   const router = usePrefetch(['/new/success']);
 
-  const createSite = async (data: NewSite) => {
+  const createSite = async (data: NewSiteInput) => {
     // alert(JSON.stringify(data, null, 2));
     const asd = axios
       .post('/api/create/site', {
@@ -36,14 +34,18 @@ const NewSite = () => {
       })
       .then(({ data }: { data: Site }) => {
         router.push(
-          `/new/success/?siteName=${data.siteName}&siteId=${data.id}&ogImageUrl=${data.ogImageUrl}`
+          `/new/success/?${new URLSearchParams({
+            siteName: data.siteName,
+            siteId: data.id,
+            ogImageUrl: data.ogImageUrl,
+          })}`,
         );
       });
 
     toast.promise(asd, {
       loading: 'Creating site...',
       success: 'Site created!',
-      error: 'This slug is already taken. Please use another one.',
+      error: (e) => e.response?.data?.message || 'Could not create the site.',
     });
 
     // alert(JSON.stringify(asd.data, null, 2));
@@ -51,7 +53,6 @@ const NewSite = () => {
 
   return (
     <ProtectedRoute>
-      <DevTool control={control} />
       <DashboardNav />
       <div className='mx-auto -mt-10 max-w-6xl px-10'>
         <Heading1>
@@ -85,14 +86,14 @@ const NewSite = () => {
               <input
                 className='text-input mt-2 w-full max-w-xl'
                 placeholder='hyperdocs'
-                id='siteName'
+                id='siteSlug'
                 {...register('siteSlug')}
               />
               <TextSmall className='mt-1 text-xs'>
                 This will be included URL for your site, however you can add a
                 custom domain or subdomain later.
               </TextSmall>
-              {errors.siteName && (
+              {errors.siteSlug && (
                 <p className='mt-1 text-sm text-red-400'>
                   {errors.siteSlug?.message}
                 </p>
@@ -146,11 +147,10 @@ const NewSite = () => {
                     setValue(
                       'ogImageUrl',
                       `https://cdn.statically.io/og/${encodeURIComponent(
-                        getValues().siteName
-                      )}`
+                        getValues().siteName,
+                      )}`,
                     );
-                  }}
-                >
+                  }}>
                   Click here to auto-generate one from title.
                 </span>
               </TextSmall>

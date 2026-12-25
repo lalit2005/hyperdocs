@@ -13,7 +13,7 @@ const Sidebar: React.FC<{
     <ul
       className={clsx(
         'space-y-3',
-        sidebarItems[0].startsWith('- ') ? '' : 'mt-10'
+        sidebarItems[0]?.startsWith('- ') ? '' : 'mt-10',
       )}>
       {sidebarItems.map((file, index) => {
         if (file.startsWith('- ')) {
@@ -27,14 +27,13 @@ const Sidebar: React.FC<{
         } else {
           return (
             <li key={file}>
-              <Link href={`/${slug}/docs/${file}`}>
-                <a
-                  className={clsx(
-                    'block rounded-sm px-3 py-1 capitalize text-gray-700 hover:bg-gray-50 dark:text-gray-200 dark:hover:bg-gray-800',
-                    filename === file ? 'bg-gray-100 dark:bg-gray-800' : ''
-                  )}>
-                  {file.replace(/-/gi, ' ')}
-                </a>
+              <Link
+                href={`/${slug}/docs/${file}`}
+                className={clsx(
+                  'block rounded-sm px-3 py-1 capitalize text-gray-700 hover:bg-gray-50 dark:text-gray-200 dark:hover:bg-gray-800',
+                  filename === file ? 'bg-gray-100 dark:bg-gray-800' : '',
+                )}>
+                {file.replace(/-/gi, ' ')}
               </Link>
             </li>
           );

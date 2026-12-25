@@ -7,20 +7,20 @@ const showcaseSites: {
   {
     name: 'Hyperdocs',
     desc: 'Hyperdocs documentation - Learn how to use Hyperdocs. Built with Hyperdocs.',
-    link: 'https://hyperdocs.netlify.app/hyperdocs/docs',
+    link: '/hyperdocs/docs',
     image:
       'https://user-images.githubusercontent.com/69138026/156039285-2ea7e303-c14d-4b31-b079-addbbe494c77.png',
   },
   {
     name: 'Hashnode Support',
     desc: 'Hashnode support recreated with hyperdocs for demo.',
-    link: 'https://hyperdocs.netlify.app/hashnode/docs',
+    link: '/hashnode/docs',
     image: 'https://cdn.statically.io/og/Hashnode%20Support',
   },
   {
     name: 'Shtr.',
     desc: 'Shtr is a powerful, free, open-source, and self hosting url shortner',
-    link: 'https://hyperdocs.netlify.app/shtr/docs',
+    link: '/shtr/docs',
     image:
       'https://thetechhulk.com/_next/image?url=https%3A%2F%2Fcdn.hashnode.com%2Fres%2Fhashnode%2Fimage%2Fupload%2Fv1646075098522%2Fgt2-LXQrY.png%3Fw%3D1600%26h%3D840%26fit%3Dcrop%26crop%3Dentropy%26auto%3Dcompress%2Cformat%26format%3Dwebp&w=1920&q=75',
   },

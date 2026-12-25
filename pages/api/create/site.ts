@@ -1,33 +1,35 @@
+import { z } from 'zod';
 import requireSession from '@/lib/require-session';
+import { BASE_URL } from '@/lib/base-url';
+import { link, repoLink, slug, text } from '@/lib/schemas/fields';
 import prisma from '@/utils/prisma';
-import type { NextApiRequest, NextApiResponse } from 'next';
-import { getSession } from 'next-auth/react';
 
-const handler = async (req: NextApiRequest, res: NextApiResponse) => {
-  const { ogImageUrl, repoLink, siteName, siteDescription, siteSlug } =
-    req.body;
+const schema = z.object({
+  ogImageUrl: link,
+  repoLink,
+  siteName: text(100, 1),
+  siteDescription: text(150, 1),
+  siteSlug: slug,
+});
 
-  const session = await getSession({ req });
-  // @ts-ignore
-  const userId = session?.user?.id;
+export default requireSession(async (req, res, user) => {
+  const input = schema.parse(req.body);
+  // A JSX attribute in braces accepts any JSON string, whatever quotes it has.
+  const attr = (value: string) => `{${JSON.stringify(value)}}`;
 
-  const site = await prisma.site.create({
-    data: {
-      createdBy: userId,
-      repoLink,
-      siteName,
-      siteDescription,
-      ogImageUrl: ogImageUrl,
-      siteSlug: siteSlug,
-      navbarCta: `GitHub|||${repoLink}`,
-      footerText: `Created with [Hyperdocs](https://hyperdocs.vercel.app)`,
-      navbarLinks: {
-        create: {
-          link: `/${siteSlug}/docs`,
-          linkText: 'Docs',
+  res.json(
+    await prisma.site.create({
+      data: {
+        ...input,
+        createdBy: user.id,
+        navbarCta: `GitHub|||${input.repoLink}`,
+        footerText: `Created with [Hyperdocs](${BASE_URL})`,
+        navbarLinks: {
+          create: { link: `/${input.siteSlug}/docs`, linkText: 'Docs' },
         },
-      },
-      homePage: `<Hero1 heading="${siteName}" link="${siteSlug}" description="${siteDescription}"/>
+        homePage: `<Hero1 heading=${attr(input.siteName)} link="/${
+          input.siteSlug
+        }/docs" description=${attr(input.siteDescription)}/>
 
 <Features1 features={[
 {"title": "Feature 1", "description": "Change these in the dashboard"},
@@ -37,10 +39,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 {"title": "Feature 3", "description": "Change these in the dashboard"}
 
 ]} />`,
-    },
-  });
-
-  res.json(site);
-};
-
-export default requireSession(handler);
+      },
+    }),
+  );
+});

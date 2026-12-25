@@ -23,14 +23,41 @@ View demo [here](https://hyperdocs.netlify.app/hashnode/docs)
 - ✅ **Premade compoenents** for your docs such as callouts, tooltips, react live code preview, etc. all inside markdown.
 - ✅ Built in **feedback collection widget**.
 - ✅ Ability to add **custom domains**/subdomains for your site.
-- ✅ Super fast documentation and blogs hosted on edge on **Netlify**.
+- ✅ Super fast documentation and blogs hosted on **Vercel**.
 - ✅ Use different themes and plugins to enhance the look and feel of your documentation.
 - ✅ A beautiful homepage that can be customized.
 - ✅ Auto updating docs site that fetches content from GitHub repo periodically.
 - ✅ Dark mode for all pages.
-- ✅ Ability to use jsx inside markdown.
+- ✅ Ability to use the built in components inside markdown.
 - ✅ Dashboard to manage your docs site.
 - ✅ Support for private repositories.
+
+## Run it yourself, for free
+
+Next.js on [Vercel Hobby](https://vercel.com/docs/plans/hobby) (personal, non-commercial use), with a [Turso](https://turso.tech/pricing) database.
+
+```sh
+npm install
+cp .env.example .env.local   # then fill in the GitHub values
+npm run db:push              # creates the tables
+npm run dev
+```
+
+With no Turso values, a local file (`prisma/dev.db`) is used.
+
+To deploy:
+
+1. Create a Turso database, put its URL and token in `.env.local`, and run `npm run db:push`.
+2. Create a [GitHub OAuth app](https://github.com/settings/developers) with the callback URL `https://<your-site>/api/auth/callback/github`.
+3. Import the repository into Vercel, add every variable from `.env.example`, and deploy.
+
+After changing `prisma/schema.prisma`, regenerate `prisma/schema.sql`:
+
+```sh
+npx prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script > prisma/schema.sql
+```
+
+`npm test` checks that untrusted markdown can never run code.
 
 ## Comparison
 

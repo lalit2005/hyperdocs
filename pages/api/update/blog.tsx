@@ -1,20 +1,15 @@
+import { z } from 'zod';
 import requireSession from '@/lib/require-session';
+import { ownedBlog } from '@/lib/ownership';
+import { LONG, text } from '@/lib/schemas/fields';
 import prisma from '@/utils/prisma';
-import type { NextApiRequest, NextApiResponse } from 'next';
 
-const handler = async (req: NextApiRequest, res: NextApiResponse) => {
-  const { blogId, content } = req.body;
+const schema = z.object({
+  content: text(LONG),
+});
 
-  const site = await prisma.blog.update({
-    where: {
-      id: blogId,
-    },
-    data: {
-      content,
-    },
-  });
-
-  res.json(site);
-};
-
-export default requireSession(handler);
+export default requireSession(async (req, res, user) => {
+  const input = schema.parse(req.body);
+  const { id } = await ownedBlog(req.body.blogId, user.id);
+  res.json(await prisma.blog.update({ where: { id }, data: input }));
+});

@@ -30,7 +30,7 @@ const Dashboard = () => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === '/') {
         const searchInput = document.getElementById(
-          'search-input'
+          'search-input',
         ) as HTMLInputElement;
         searchInput.value === '' && e.preventDefault();
         searchInput.focus();
@@ -72,8 +72,7 @@ const Dashboard = () => {
                   <CustomLink
                     href={`/dashboard/${site.id}`}
                     noInvert
-                    className='h-full !p-5 transition-all hover:scale-[1.01] focus:scale-[1.01]'
-                  >
+                    className='h-full !p-5 transition-all hover:scale-[1.01] focus:scale-[1.01]'>
                     <h3 className='text-xl font-bold capitalize'>
                       {site.siteName}
                     </h3>
@@ -105,8 +104,7 @@ const Dashboard = () => {
               <CustomLink
                 href='/hyperdocs/docs/getting-started'
                 noInvert
-                className='my-3 mx-auto max-w-sm'
-              >
+                className='my-3 mx-auto max-w-sm'>
                 View docs on how to create a site
               </CustomLink>
             </TextSmall>

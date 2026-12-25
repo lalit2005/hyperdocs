@@ -39,9 +39,8 @@ const Signup = () => {
               onClick={() => signIn('github')}
               className={clsx(
                 'text-no-invert mt-10 rounded px-5 py-2 text-lg hover:opacity-90',
-                theme === 'light' && 'text-no-invert'
-              )}
-            >
+                theme === 'light' && 'text-no-invert',
+              )}>
               <GitHub className='mr-2 inline-block' /> Sign up with GitHub
             </button>
           </div>

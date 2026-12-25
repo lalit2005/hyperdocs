@@ -1,5 +1,5 @@
 import { signOut, useSession } from 'next-auth/react';
-import { Tooltip } from 'react-tiny-tooltip';
+import { Tooltip } from '@/components/ui/Tooltip';
 import { useState } from 'react';
 import Avatar from './ui/Avatar';
 import {
@@ -8,7 +8,6 @@ import {
   MenuRoot,
   MenuSeparator,
   MenuTrigger,
-  MenuTriggerItem,
 } from './ui/Menu';
 import { useTheme } from 'next-themes';
 
@@ -23,7 +22,6 @@ const ProfileDropdown = () => {
   const { setTheme } = useTheme();
 
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [isSubMenuOpen, setIsSubMenuOpen] = useState<boolean>(false);
 
   return (
     <div>
@@ -39,25 +37,8 @@ const ProfileDropdown = () => {
             <br />
             <p className='mt-1 text-sm opacity-80'>{email}</p>
           </MenuItem>
-          <MenuRoot isOpen={isSubMenuOpen} setIsOpen={setIsSubMenuOpen}>
-            <MenuTriggerItem>Change theme</MenuTriggerItem>
-            <MenuContent isOpen={isSubMenuOpen}>
-              <MenuItem
-                callBack={() => {
-                  setTheme('dark');
-                }}
-              >
-                Dark
-              </MenuItem>
-              <MenuItem
-                callBack={() => {
-                  setTheme('light');
-                }}
-              >
-                Light
-              </MenuItem>
-            </MenuContent>
-          </MenuRoot>
+          <MenuItem callBack={() => setTheme('dark')}>Dark theme</MenuItem>
+          <MenuItem callBack={() => setTheme('light')}>Light theme</MenuItem>
           <MenuItem link='/new'>New Site</MenuItem>
           <MenuItem link='/docs'>Documentation</MenuItem>
           <MenuItem link='https://twitter.com/lalitcodes'>
@@ -68,9 +49,8 @@ const ProfileDropdown = () => {
           <MenuItem link='/support'>Support</MenuItem>
           <MenuSeparator />
           <MenuItem
-            callBack={signOut}
-            className='text-red-500 hover:underline focus:underline'
-          >
+            callBack={() => signOut({ callbackUrl: '/' })}
+            className='text-red-500 hover:underline focus:underline'>
             Logout
           </MenuItem>
         </MenuContent>

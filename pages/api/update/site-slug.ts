@@ -1,22 +1,17 @@
+import { z } from 'zod';
 import requireSession from '@/lib/require-session';
+import { ownedSite } from '@/lib/ownership';
+import { slug } from '@/lib/schemas/fields';
 import prisma from '@/utils/prisma';
-import type { NextApiRequest, NextApiResponse } from 'next';
 
-const handler = async (req: NextApiRequest, res: NextApiResponse) => {
-  const { siteId, slug } = req.body;
+const schema = z.object({
+  slug,
+});
 
-  const site = await prisma.site.update({
-    where: {
-      id: siteId,
-    },
-    data: {
-      siteSlug: slug,
-    },
-  });
-
-  console.log(site);
-
-  res.json(site);
-};
-
-export default requireSession(handler);
+export default requireSession(async (req, res, user) => {
+  const input = schema.parse(req.body);
+  const id = await ownedSite(req.body.siteId, user.id);
+  res.json(
+    await prisma.site.update({ where: { id }, data: { siteSlug: input.slug } }),
+  );
+});

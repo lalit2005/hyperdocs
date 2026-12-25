@@ -1,11 +1,12 @@
-import { NavbarLink } from '@prisma/client';
-import { NextApiRequest, NextApiResponse } from 'next';
+import type { MdxDocument } from '@/lib/mdx';
+import type { PublicSite } from '@/lib/public-site';
+import type { NextApiRequest, NextApiResponse } from 'next';
 
 export type ApiRoute = (
   req: NextApiRequest,
   res: NextApiResponse,
-  data: User
-) => Promise<void>;
+  data: User,
+) => Promise<unknown>;
 
 export interface User {
   name?: string;
@@ -23,19 +24,10 @@ export interface NewSite {
 }
 
 export interface DocsPageProps {
-  content: string;
-  tocHtml: string;
-  navLinks: NavbarLink[];
-  navCta: string;
-  siteName: string;
-  description: string;
+  content: MdxDocument;
+  site: PublicSite;
   sidebar: string[];
-  slug: string;
-  siteId: string;
-  footerText: string;
-  nextPage: string;
-  prevPage: string;
-  announcementText?: string;
-  announcementUrl?: string;
-  repoUrl: string;
+  filename: string;
+  nextPage: string | null;
+  prevPage: string | null;
 }

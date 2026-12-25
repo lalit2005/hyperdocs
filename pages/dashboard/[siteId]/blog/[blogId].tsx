@@ -13,13 +13,13 @@ import { Eye, Save, Settings, Trash2, Zap } from 'react-feather';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 import ReactTextareaAutosize from 'react-textarea-autosize';
-import { Tooltip } from 'react-tiny-tooltip';
+import { Tooltip } from '@/components/ui/Tooltip';
 import useSWR from 'swr';
 
 const BlogPage = () => {
   const router = useRouter();
   const { data, mutate } = useSWR<Blog>(
-    `/api/get/blog/?blogId=${router.query.blogId}`
+    `/api/get/blog/?blogId=${router.query.blogId}`,
   );
   const [content, setContent] = useState<string>(data?.content || '');
 
@@ -36,8 +36,7 @@ const BlogPage = () => {
       title={data?.title || '...'}
       subtitle={data?.description || '...'}
       active='blog'
-      siteName={data?.title}
-    >
+      siteName={data?.title}>
       <div>
         <Button
           noInvert
@@ -61,8 +60,7 @@ const BlogPage = () => {
               error: 'Error updating blog!',
               loading: 'Updating blog...',
             });
-          }}
-        >
+          }}>
           <Save className='relative -top-px mr-1 inline-block' size={18} /> Save
         </Button>
         <CustomLink
@@ -70,8 +68,7 @@ const BlogPage = () => {
           target='_blank'
           rel='noopener noreferrer'
           noInvert
-          className='mr-4 inline-block'
-        >
+          className='mr-4 inline-block'>
           <Eye className='relative -top-px mr-1 inline-block' size={18} />{' '}
           Preview
         </CustomLink>
@@ -80,8 +77,7 @@ const BlogPage = () => {
           target='_blank'
           rel='noopener noreferrer'
           noInvert
-          className='mr-4 inline-block'
-        >
+          className='mr-4 inline-block'>
           <Zap className='relative -top-px mr-1 inline-block' size={18} /> View
           all components
         </CustomLink>
@@ -118,8 +114,7 @@ const BlogPage = () => {
                         loading: 'Updating blog status...',
                       });
                     });
-                }}
-              >
+                }}>
                 {data?.published ? 'Unpublish' : 'Publish'} post
               </Button>
             </div>
@@ -145,8 +140,7 @@ const BlogPage = () => {
                     error: 'Error updating blog!',
                     loading: 'Updating blog...',
                   });
-                })}
-              >
+                })}>
                 <div>
                   <H3>Site slug</H3>
                   <input
@@ -210,8 +204,7 @@ const BlogPage = () => {
                       error: 'Error deleting blog!',
                       loading: 'Deleting blog...',
                     });
-                  }}
-                >
+                  }}>
                   <Trash2
                     className='relative -top-px mr-1 inline-block'
                     size={18}
@@ -230,8 +223,7 @@ const BlogPage = () => {
             data?.published
               ? 'The blog post is published now. To update, just edit the content below and save it'
               : 'The blog is not published yet. Publish from the settings → '
-          }
-        >
+          }>
           {data?.published ? (
             <div className='mt-4 inline-block rounded-sm bg-teal-200 px-1 py-px text-xs text-teal-800'>
               Blog Published
@@ -264,7 +256,10 @@ const BlogPage = () => {
 
 export default BlogPage;
 
-const H3: React.FC<{ className?: string }> = ({ className, ...props }) => {
+const H3: React.FC<{ children?: React.ReactNode; className?: string }> = ({
+  className,
+  ...props
+}) => {
   return (
     <h3 className={clsx('text-lg font-medium', className)}>{props.children}</h3>
   );

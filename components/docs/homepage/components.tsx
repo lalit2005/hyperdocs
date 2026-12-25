@@ -59,10 +59,10 @@ const HomepageMDXcomponents = {
       <div className='mx-20 mt-32'>
         <h2 className='text-center text-4xl font-bold'>Features</h2>
         <div className='mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3'>
-          {props.features.map(
+          {(Array.isArray(props.features) ? props.features : []).map(
             (
               feature: { title?: string; description?: string },
-              index: number
+              index: number,
             ) => (
               <div
                 key={index}
@@ -72,7 +72,7 @@ const HomepageMDXcomponents = {
                   {feature?.description}
                 </p>
               </div>
-            )
+            ),
           )}
         </div>
       </div>

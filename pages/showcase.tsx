@@ -18,8 +18,7 @@ const Showcase = () => {
                 target='_blank'
                 rel='noopener noreferrer'
                 noInvert
-                className='inline-flex h-full w-full flex-col justify-between !p-5 transition-all hover:scale-[1.01] focus:scale-[1.01]'
-              >
+                className='inline-flex h-full w-full flex-col justify-between !p-5 transition-all hover:scale-[1.01] focus:scale-[1.01]'>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={site.image} alt='' className='rounded object-cover' />
                 <h3 className='mt-4 text-xl font-bold capitalize'>

@@ -1,91 +1,51 @@
 import CommonComponents from '@/components/docs/CommonComponents';
 import HomepageMDXcomponents from '@/components/docs/homepage/components';
+import { Mdx } from '@/components/docs/Mdx';
 import DocsNav from '@/components/docs/navbar';
-import bundleMdxContent from '@/lib/mdx-bundler';
+import { compileMdx, MdxDocument } from '@/lib/mdx';
+import { PublicSite, toPublicSite } from '@/lib/public-site';
 import prisma from '@/utils/prisma';
-import { NavbarLink } from '@prisma/client';
-import { getMDXComponent } from 'mdx-bundler/client';
-import { GetStaticPaths, GetStaticProps, NextPage } from 'next';
-import { useMemo } from 'react';
+import type { GetStaticPaths, GetStaticProps, NextPage } from 'next';
+import { NextSeo } from 'next-seo';
 
-const Index: NextPage<{
-  homepageContent: string;
-  navLinks: NavbarLink[];
-  navbarCta: string;
-  siteName: string;
-  slug: string;
-  announcementText?: string;
-  announcementUrl?: string;
-}> = ({
-  homepageContent,
-  slug,
-  navLinks,
-  navbarCta,
-  siteName,
-  announcementText,
-  announcementUrl,
-}) => {
-  const Component = useMemo(
-    () => getMDXComponent(homepageContent),
-    [homepageContent]
-  );
-
-  return (
-    <div>
-      <div className='sticky top-0'>
-        <CommonComponents
-          announcementText={announcementText}
-          announcementUrl={announcementUrl}
-        />
-        <DocsNav
-          slug={slug}
-          links={navLinks}
-          navbarCta={navbarCta}
-          logo={siteName}
-        />
-      </div>
-      <div>
-        <Component components={HomepageMDXcomponents} />
-      </div>
+const Index: NextPage<{ content: MdxDocument; site: PublicSite }> = ({
+  content,
+  site,
+}) => (
+  <div>
+    <NextSeo title={site.name} description={site.description} />
+    <div className='sticky top-0'>
+      <CommonComponents announcement={site.announcement} />
+      <DocsNav
+        slug={site.slug}
+        links={site.navLinks}
+        navbarCta={site.navbarCta}
+        logo={site.name}
+      />
     </div>
-  );
-};
+    <Mdx nodes={content.nodes} components={HomepageMDXcomponents} />
+  </div>
+);
 
 export default Index;
 
 export const getStaticProps: GetStaticProps = async ({ params }) => {
-  const slug = params?.slug as string;
-
-  const siteData = await prisma.site.findUnique({
-    where: {
-      siteSlug: slug,
-    },
-    include: {
-      navbarLinks: true,
-    },
+  const site = await prisma.site.findUnique({
+    where: { siteSlug: String(params?.slug) },
+    include: { navbarLinks: true },
   });
-
-  const homepageMdx = siteData?.homePage;
-
-  const homepageContent = (await bundleMdxContent(homepageMdx || '')).code;
+  if (!site) return { notFound: true, revalidate: 60 };
 
   return {
     props: {
-      homepageContent,
-      navLinks: siteData?.navbarLinks,
-      navbarCta: siteData?.navbarCta,
-      siteName: siteData?.siteName,
-      slug,
-      announcementText: siteData?.announcement?.split('|||')[0] || null,
-      announcementUrl: siteData?.announcement?.split('|||')[1] || null,
+      content: await compileMdx(site.homePage || ''),
+      site: toPublicSite(site),
     },
     revalidate: 15 * 60,
   };
 };
 
-export const getStaticPaths: GetStaticPaths = () => {
-  return {
-    paths: [],
-    fallback: 'blocking',
-  };
-};
+export const getStaticPaths: GetStaticPaths = () => ({
+  paths: [],
+  fallback: 'blocking',
+});

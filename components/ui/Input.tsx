@@ -11,7 +11,7 @@ export const Input: React.FC<InputHTMLAttributes<HTMLInputElement>> = ({
         {...props}
         className={clsx(
           'relative -bottom-[1px] m-px rounded border border-gray-500 px-5 py-[9px] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500',
-          props?.className
+          props?.className,
         )}
       />
     </>
@@ -29,7 +29,7 @@ export const Textarea: React.FC<InputHTMLAttributes<HTMLTextAreaElement>> = ({
         minRows={3}
         className={clsx(
           'relative -bottom-[1px] m-px rounded border border-gray-400 px-5 py-[9px] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500',
-          props?.className
+          props?.className,
         )}
       />
     </>

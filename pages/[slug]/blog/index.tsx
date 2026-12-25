@@ -4,38 +4,23 @@ import Empty from '@/components/Empty';
 import { CustomLink } from '@/components/ui/Link';
 import { Heading1 } from '@/components/ui/Typography';
 import prisma from '@/utils/prisma';
-import { Blog, NavbarLink } from '@prisma/client';
+import { PublicSite, toPublicSite } from '@/lib/public-site';
+import type { Blog } from '@prisma/client';
 import { GetStaticPaths, GetStaticProps, NextPage } from 'next';
 
 const BlogsPage: NextPage<{
-  blogs: Blog[];
-  navbarLinks: NavbarLink[];
-  navbarCta: string;
-  logo: string;
-  siteId: string;
-  slug: string;
-  announcementText?: string;
-  announcementUrl?: string;
-}> = ({
-  blogs,
-  slug,
-  navbarLinks,
-  navbarCta,
-  logo,
-  announcementText,
-  announcementUrl,
-}) => {
+  blogs: Pick<Blog, 'id' | 'slug' | 'title' | 'description'>[];
+  site: PublicSite;
+}> = ({ blogs, site }) => {
+  const { slug } = site;
   return (
     <div>
-      <CommonComponents
-        announcementText={announcementText}
-        announcementUrl={announcementUrl}
-      />
+      <CommonComponents announcement={site.announcement} />
       <DocsNav
         slug={slug}
-        links={navbarLinks}
-        navbarCta={navbarCta}
-        logo={logo}
+        links={site.navLinks}
+        navbarCta={site.navbarCta}
+        logo={site.name}
       />
       <main className='mx-auto mt-10 max-w-3xl p-5'>
         <Heading1 className='my-10'>Blog</Heading1>
@@ -69,50 +54,26 @@ const BlogsPage: NextPage<{
 export default BlogsPage;
 
 export const getStaticProps: GetStaticProps = async ({ params }) => {
-  let siteData = await prisma.site.findUnique({
-    where: {
-      siteSlug: params?.slug as string,
-    },
+  const site = await prisma.site.findUnique({
+    where: { siteSlug: String(params?.slug) },
     include: {
-      blogs: {
-        orderBy: {
-          createdAt: 'desc',
-        },
-        where: {
-          published: true,
-        },
-      },
       navbarLinks: true,
+      blogs: {
+        where: { published: true },
+        orderBy: { createdAt: 'desc' },
+        select: { id: true, slug: true, title: true, description: true },
+      },
     },
   });
-
-  // @ts-ignore
-  siteData.blogs = siteData?.blogs.map((x) => {
-    // @ts-ignore
-    x.createdAt = Math.floor(x.createdAt / 1000);
-    // @ts-ignore
-    x.updatedAt = Math.floor(x.updatedAt / 1000);
-    return x;
-  });
+  if (!site) return { notFound: true, revalidate: 60 };
 
   return {
-    props: {
-      blogs: siteData?.blogs || [],
-      navbarLinks: siteData?.navbarLinks || [],
-      navbarCta: siteData?.navbarCta || '',
-      logo: siteData?.siteName || '',
-      siteId: siteData?.id || '',
-      slug: siteData?.siteSlug || 'hyperdocs',
-      announcementText: siteData?.announcement?.split('|||')[0] || null,
-      announcementUrl: siteData?.announcement?.split('|||')[1] || null,
-    },
+    props: { blogs: site.blogs, site: toPublicSite(site) },
     revalidate: 15 * 60,
   };
 };
 
-export const getStaticPaths: GetStaticPaths = async () => {
-  return {
-    paths: [],
-    fallback: 'blocking',
-  };
-};
+export const getStaticPaths: GetStaticPaths = () => ({
+  paths: [],
+  fallback: 'blocking',
+});

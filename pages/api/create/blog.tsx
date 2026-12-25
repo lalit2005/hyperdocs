@@ -1,27 +1,21 @@
+import { z } from 'zod';
 import requireSession from '@/lib/require-session';
+import { ownedSite } from '@/lib/ownership';
+import { text } from '@/lib/schemas/fields';
 import slugify from '@/lib/slugify';
 import prisma from '@/utils/prisma';
-import type { NextApiRequest, NextApiResponse } from 'next';
-import { getSession } from 'next-auth/react';
 
-const handler = async (req: NextApiRequest, res: NextApiResponse) => {
-  const { title, description, siteId } = req.body;
+const schema = z.object({
+  title: text(200, 1),
+  description: text(1000),
+});
 
-  const session = await getSession({ req });
-  // @ts-ignore
-  const userId = session?.user?.id;
-
-  const site = await prisma.blog.create({
-    data: {
-      title,
-      description,
-      siteId,
-      published: false,
-      slug: slugify(title),
-    },
-  });
-
-  res.json(site);
-};
-
-export default requireSession(handler);
+export default requireSession(async (req, res, user) => {
+  const input = schema.parse(req.body);
+  const siteId = await ownedSite(req.body.siteId, user.id);
+  res.json(
+    await prisma.blog.create({
+      data: { ...input, siteId, slug: slugify(input.title) || undefined },
+    }),
+  );
+});

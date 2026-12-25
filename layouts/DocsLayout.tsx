@@ -1,26 +1,26 @@
 import Feedback from '@/components/docs/Feedback';
-import { Button } from '@/components/ui/Button';
 import { MenuContent, MenuRoot, MenuTrigger } from '@/components/ui/Menu';
 import { Markdown } from '@/components/ui/Typography';
 import clsx from 'clsx';
 import { useState } from 'react';
 import { Sidebar } from 'react-feather';
-import { Tooltip } from 'react-tiny-tooltip';
+import { Tooltip } from '@/components/ui/Tooltip';
 
 const DocsLayout: React.FC<{
+  children?: React.ReactNode;
   LeftSidebarContent: React.FC;
   RightSidebarContent: React.FC;
   footerText: string;
   siteId: string;
   extraTopMargin?: boolean;
-  repoUrl: string;
+  editUrl: string;
   fileName: string;
 }> = ({
   LeftSidebarContent,
   RightSidebarContent,
   siteId,
   footerText,
-  repoUrl,
+  editUrl,
   fileName,
   extraTopMargin = false,
   ...props
@@ -31,23 +31,22 @@ const DocsLayout: React.FC<{
       <div
         className={clsx(
           'fixed inset-0 left-[max(0px,calc(50%-45rem))] right-auto z-20 hidden w-64 overflow-y-auto border-r-2 border-r-gray-200 px-7 pb-10 dark:border-gray-700 lg:block',
-          extraTopMargin ? 'top-[5.5rem]' : 'top-[3.8125rem]'
-        )}
-      >
+          extraTopMargin ? 'top-[5.5rem]' : 'top-[3.8125rem]',
+        )}>
         <LeftSidebarContent />
       </div>
       <div className='fixed bottom-0 z-50 mb-5 inline-flex max-w-[130px] rounded border border-gray-400 bg-white dark:border-gray-500 dark:bg-black lg:hidden'>
         <MenuRoot isOpen={isOpen} setIsOpen={setIsOpen}>
           <MenuTrigger>
             <Tooltip content='Menu'>
-              <Button>
+              <span className='inline-block px-4 py-2'>
                 <div>
                   <Sidebar
                     className='relative -top-[2px] mr-1 inline-block'
                     size={20}
                   />
                 </div>
-              </Button>
+              </span>
             </Tooltip>
           </MenuTrigger>
           <MenuContent isOpen={isOpen}>
@@ -70,13 +69,10 @@ const DocsLayout: React.FC<{
                 <Feedback siteId={siteId} />
                 <div>
                   <a
-                    href={`${
-                      repoUrl.endsWith('/') ? repoUrl.slice(0, -1) : repoUrl
-                    }/tree/master/docs/${fileName}`}
+                    href={`${editUrl}/${fileName}`}
                     target='_blank'
                     rel='noopener noreferrer'
-                    className='mt-5 block text-sm underline underline-offset-1 opacity-75 hover:opacity-90'
-                  >
+                    className='mt-5 block text-sm underline underline-offset-1 opacity-75 hover:opacity-90'>
                     Edit this page on GitHub
                   </a>
                 </div>

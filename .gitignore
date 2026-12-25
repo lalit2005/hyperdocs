@@ -39,3 +39,6 @@ yarn-error.log*
 
 # Local Netlify folder
 .netlify
+
+# local database
+/prisma/*.db*

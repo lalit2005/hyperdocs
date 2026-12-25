@@ -10,7 +10,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import toast from 'react-hot-toast';
 import axios from 'axios';
-import { Tooltip } from 'react-tiny-tooltip';
+import { Tooltip } from '@/components/ui/Tooltip';
 import {
   DialogContent,
   DialogRoot,
@@ -30,10 +30,10 @@ const Navbar = () => {
 
   // navbarCta is in the form of ctaText|||ctaLink
   const [ctaText, setCtaText] = useState(
-    data?.navbarCta?.split('|||')[0] || ''
+    data?.navbarCta?.split('|||')[0] || '',
   );
   const [ctaLink, setCtaLink] = useState(
-    data?.navbarCta?.split('|||')[1] || ''
+    data?.navbarCta?.split('|||')[1] || '',
   );
 
   const [navLinkText, setnavLinkText] = useState('');
@@ -44,8 +44,7 @@ const Navbar = () => {
       siteName={data?.siteName}
       title='Navbar'
       subtitle='Customize the navbar of the documentation website'
-      active='navbar'
-    >
+      active='navbar'>
       <div className='max-w-3xl'>
         <div>
           <Heading3>CTA button</Heading3>
@@ -80,8 +79,7 @@ const Navbar = () => {
                   error: 'Failed to update',
                   loading: 'Updating...',
                 });
-              }}
-            >
+              }}>
               Save
             </Button>
           </div>
@@ -93,8 +91,7 @@ const Navbar = () => {
               return (
                 <div
                   key={link.id}
-                  className='flex w-full justify-between rounded py-2 px-2 hover:bg-gray-100 dark:hover:bg-gray-900'
-                >
+                  className='flex w-full justify-between rounded py-2 px-2 hover:bg-gray-100 dark:hover:bg-gray-900'>
                   <TextSmall>{link.linkText}</TextSmall>
                   <TextSmall>
                     <Tooltip content={link.link} side='right' sideOffset={5}>
@@ -115,7 +112,7 @@ const Navbar = () => {
                             return {
                               ...data,
                               navbarLinks: data?.navbarLinks.filter(
-                                (l) => l.id !== link.id
+                                (l) => l.id !== link.id,
                               ),
                             };
                           });
@@ -125,8 +122,7 @@ const Navbar = () => {
                         error: 'Failed to delete',
                         loading: 'Deleting...',
                       });
-                    }}
-                  >
+                    }}>
                     Delete
                   </Button>
                 </div>
@@ -138,8 +134,7 @@ const Navbar = () => {
               </DialogTrigger>
               <DialogContent
                 title='Create a navbar link'
-                description='This will be updated in the website soon'
-              >
+                description='This will be updated in the website soon'>
                 <div className='mt-5 space-y-3'>
                   <div>
                     <TextSmall>Text that appears</TextSmall>
@@ -155,7 +150,7 @@ const Navbar = () => {
                       Link that the user is taken to when the link is clicked
                     </TextSmall>
                     <Input
-                      placeholder='https://hyperdocs.netlify.app/blog'
+                      placeholder='https://example.com/blog'
                       className='w-full'
                       value={navLinkUrl}
                       onChange={(e) => setnavLinkUrl(e.target.value)}
@@ -195,8 +190,7 @@ const Navbar = () => {
                       });
                       setnavLinkText('');
                       setnavLinkUrl('');
-                    }}
-                  >
+                    }}>
                     Add link
                   </Button>
                 </div>

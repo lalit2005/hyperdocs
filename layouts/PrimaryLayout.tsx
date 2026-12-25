@@ -1,7 +1,10 @@
 import Nav from '@/components/Nav';
 import { Heading1 } from '@/components/ui/Typography';
 
-const PrimaryLayout: React.FC<{ title?: string }> = ({ title, ...props }) => {
+const PrimaryLayout: React.FC<{
+  children?: React.ReactNode;
+  title?: string;
+}> = ({ title, ...props }) => {
   return (
     <div>
       <Nav />

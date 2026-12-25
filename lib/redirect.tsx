@@ -1,13 +1,15 @@
 import { useSession } from 'next-auth/react';
-import { usePrefetch } from 'use-link-prefetch';
+import { useRouter } from 'next/router';
+import { useEffect } from 'react';
 
 export const RedirectToDashboard = () => {
-  const router = usePrefetch(['/dashboard']);
+  const router = useRouter();
   const { status } = useSession();
 
-  if (status == 'authenticated') {
-    router.push('/dashboard');
-  }
+  useEffect(() => {
+    if (status === 'authenticated') router.replace('/dashboard');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status]);
 
   return null;
 };

@@ -2,14 +2,13 @@
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
 datasource db {
-  provider             = "mysql"
-  url                  = env("DATABASE_URL")
-  referentialIntegrity = "prisma"
+  provider = "sqlite"
+  url      = "file:./dev.db"
 }
 
 generator client {
-  provider        = "prisma-client-js"
-  previewFeatures = ["referentialIntegrity"]
+  provider   = "prisma-client-js"
+  engineType = "client"
 }
 
 model Account {
@@ -18,13 +17,13 @@ model Account {
   type                     String
   provider                 String
   providerAccountId        String
-  refresh_token            String? @db.Text
+  refresh_token            String?
   refresh_token_expires_in Int?
-  access_token             String? @db.Text
+  access_token             String?
   expires_at               Int?
   token_type               String?
   scope                    String?
-  id_token                 String? @db.Text
+  id_token                 String?
   session_state            String?
   oauth_token_secret       String?
   oauth_token              String?
@@ -76,12 +75,14 @@ model Site {
   gitHubAccessToken String?
   feedbacks         Feedback[]
   customHead        String?
-  homePage          String?      @db.LongText
+  homePage          String?
   navbarCta         String?
-  footerText        String?      @db.LongText
+  footerText        String?
   navbarLinks       NavbarLink[]
   announcement      String?
   blogs             Blog[]
+
+  @@index([createdBy])
 }
 
 model NavbarLink {
@@ -90,6 +91,8 @@ model NavbarLink {
   site     Site   @relation(fields: [siteId], references: [id], onDelete: Cascade)
   link     String
   linkText String
+
+  @@index([siteId])
 }
 
 model Feedback {
@@ -101,6 +104,8 @@ model Feedback {
   submittedFrom String?
   stars         Int
   sentBy        String?
+
+  @@index([siteId])
 }
 
 model Blog {
@@ -111,9 +116,11 @@ model Blog {
   siteId      String
   site        Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
   title       String
-  description String   @db.LongText
+  description String
   ogImageUrl  String?
-  content     String?  @default("") @db.LongText
+  content     String?  @default("")
   postedBy    String   @default("")
   published   Boolean  @default(false)
+
+  @@index([siteId, slug])
 }

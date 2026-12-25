@@ -26,8 +26,7 @@ const Blog = () => {
       siteName={data?.siteName}
       // TODO: Add docs link
       subtitle={`This footer will be displayed on the homepage and other parts of the site of your site. You can use Markdown here (not mdx).`}
-      active='footer'
-    >
+      active='footer'>
       <div className='max-w-3xl'>
         <ReactTextareaAutosize
           minRows={7}
@@ -57,8 +56,7 @@ const Blog = () => {
             success: 'Updated successfully!',
             error: 'Failed to update!',
           });
-        }}
-      >
+        }}>
         Save
       </Button>
     </DashboardLayout>
